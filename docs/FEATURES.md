@@ -1264,10 +1264,10 @@ graph LR
 - **Settings → Languages & Layouts → Dictionaries → Personal dictionary**
 - **Settings → Languages & Layouts → Dictionaries → Blocked words**
 - **Settings → Languages & Layouts → Dictionaries → LearnedWords**
-<details><summary><b>Settings → Appearance</b> (53)</summary>
+<details><summary><b>Settings → Appearance</b> (51)</summary>
 
 - Style, Colors, Key borders, Auto day/night mode, Colors (night), Set background image, Use system wallpaper, Theme and borders, Key corner radius, Functional key corner radius, Action key corner radius, Color navigation bar, Set background image (landscape), Background blur, Icon style, Customize icons, Clear clipboard icon
-- **Size, layout & fonts**: Keyboard height scale, Enable split keyboard, Set custom font from file, Set custom emoji font from file, Custom text on space bar, Foldable & large display, Unfolded keyboard height, Split keyboard when unfolded, Unfolded split spacer scale, Unfolded bottom padding, Unfolded side padding, Keyboard sizing and fonts, Bottom padding scale, Side padding scale, Narrow key gaps, Narrowness level, Enable split keyboard (landscape), Split distance, Keyboard font scale, Secondary character font scale, Emoji view font scale, Use system emoji font, Show emoji description on long press, Scale emoji key size with font size
+- **Size, layout & fonts**: Resize keyboard, Enable split keyboard, Set custom font from file, Set custom emoji font from file, Custom text on space bar, Foldable & large display, Unfolded keyboard height, Split keyboard when unfolded, Unfolded split spacer scale, Unfolded bottom padding, Unfolded side padding, Keyboard sizing and fonts, Narrow key gaps, Narrowness level, Enable split keyboard (landscape), Split distance, Keyboard font scale, Secondary character font scale, Emoji view font scale, Use system emoji font, Show emoji description on long press, Scale emoji key size with font size
 - **Key appearance & hints**: Show key hints, Select popup key order, Popup on keypress, Key popups and previews, Key popup width, Key popup height, Key popup corner radius, Long-press popup position, Animation scale, Select hint source, Show functional hints, Show TLD popup keys
 
 </details>

@@ -67,13 +67,11 @@ import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.settings.preferences.ListPreference
 import helium314.keyboard.settings.preferences.LoadEmojiLibPreference
 import helium314.keyboard.settings.preferences.LoadGestureLibPreference
-import helium314.keyboard.settings.preferences.MultiSliderPreference
 import helium314.keyboard.settings.preferences.Preference
 import helium314.keyboard.settings.preferences.SwitchPreference
 import helium314.keyboard.settings.preferences.TextInputPreference
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 @Composable
 fun WelcomeWizard(
@@ -595,16 +593,8 @@ fun WelcomeWizard(
                         val heightSet = ctx.prefs().contains(portraitHeightKey) || ctx.prefs().contains(landscapeHeightKey)
 
                         Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.medium)) {
-                            helium314.keyboard.settings.Setting(ctx, Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX, R.string.prefs_keyboard_height_scale) { setting ->
-                                MultiSliderPreference(
-                                    name = setting.title,
-                                    baseKey = setting.key,
-                                    dimensions = listOf(stringResource(R.string.landscape)),
-                                    defaults = Defaults.PREF_KEYBOARD_HEIGHT_SCALE,
-                                    range = 0.3f..1.5f,
-                                    description = { "${(100 * it).roundToInt()}%" },
-                                    defaultVariantName = stringResource(R.string.portrait)
-                                ) {
+                            helium314.keyboard.settings.Setting(ctx, Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX, R.string.resize_keyboard_title, R.string.resize_keyboard_summary) { setting ->
+                                helium314.keyboard.settings.dialogs.KeyboardResizePreference(setting.title, setting.description) {
                                     refreshTrigger++
                                 }
                             }.Preference()

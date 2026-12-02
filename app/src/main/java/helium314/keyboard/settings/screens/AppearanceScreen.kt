@@ -37,6 +37,7 @@ import helium314.keyboard.settings.Theme
 import helium314.keyboard.settings.dialogs.ColorThemePickerDialog
 import helium314.keyboard.settings.dialogs.CustomizeIconsDialog
 import helium314.keyboard.settings.dialogs.InfoDialog
+import helium314.keyboard.settings.dialogs.KeyboardResizePreference
 import helium314.keyboard.settings.initPreview
 import helium314.keyboard.settings.preferences.BackgroundImagePref
 import helium314.keyboard.settings.preferences.CustomFontPreference
@@ -122,8 +123,6 @@ fun AppearanceScreen(
             if (fineTuneFoldableExpanded) Settings.PREF_UNFOLDED_BOTTOM_PADDING_SCALE_PREFIX else null,
             if (fineTuneFoldableExpanded) Settings.PREF_UNFOLDED_SIDE_PADDING_SCALE_PREFIX else null,
             Settings.PREF_EXPAND_FINE_TUNE_KEYBOARD_LAYOUT,
-            if (fineTuneKeyboardLayoutExpanded) Settings.PREF_BOTTOM_PADDING_SCALE_PREFIX else null,
-            if (fineTuneKeyboardLayoutExpanded) Settings.PREF_SIDE_PADDING_SCALE_PREFIX else null,
             if (fineTuneKeyboardLayoutExpanded) Settings.PREF_NARROW_KEY_GAPS else null,
             if (fineTuneKeyboardLayoutExpanded && narrowGapsEnabled)
                 Settings.PREF_NARROW_KEY_GAPS_LEVEL else null,
@@ -588,35 +587,9 @@ fun createAppearanceSettings(context: Context) = listOf(
             description = { level -> if (level.toInt() == 0) "0 (Standard)" else level.toInt().toString() }
         ) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
     },
-    Setting(context, Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX, R.string.prefs_keyboard_height_scale) { setting ->
-        MultiSliderPreference(
-            name = setting.title,
-            baseKey = setting.key,
-            dimensions = listOf(stringResource(R.string.landscape)),
-            defaults = Defaults.PREF_KEYBOARD_HEIGHT_SCALE,
-            range = 0.3f..1.5f,
-            description = { "${(100 * it).roundToInt()}%" }
-        ) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
-    },
-    Setting(context, Settings.PREF_BOTTOM_PADDING_SCALE_PREFIX, R.string.prefs_bottom_padding_scale) { setting ->
-        MultiSliderPreference(
-            name = setting.title,
-            baseKey = setting.key,
-            dimensions = listOf(stringResource(R.string.landscape)),
-            defaults = Defaults.PREF_BOTTOM_PADDING_SCALE,
-            range = 0f..5f,
-            description = { "${(100 * it).roundToInt()}%" }
-        ) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
-    },
-    Setting(context, Settings.PREF_SIDE_PADDING_SCALE_PREFIX, R.string.prefs_side_padding_scale) { setting ->
-        MultiSliderPreference(
-            name = setting.title,
-            baseKey = setting.key,
-            dimensions = listOf(stringResource(R.string.landscape), stringResource(R.string.split)),
-            defaults = Defaults.PREF_SIDE_PADDING_SCALE,
-            range = 0f..3f,
-            description = { "${(100 * it).roundToInt()}%" }
-        ) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
+    // replaces the height, bottom padding and side padding sliders: the keyboard edges are dragged instead
+    Setting(context, Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX, R.string.resize_keyboard_title, R.string.resize_keyboard_summary) { setting ->
+        KeyboardResizePreference(setting.title, setting.description)
     },
     Setting(context, Settings.PREF_SPACE_BAR_TEXT, R.string.prefs_space_bar_text) {
         TextInputPreference(it, Defaults.PREF_SPACE_BAR_TEXT)
