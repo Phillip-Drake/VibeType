@@ -929,6 +929,14 @@
     <string name="prefs_narrow_key_gaps_level">Narrowness level</string>
     <!-- Title of the setting for setting keyboard height -->
     <string name="prefs_keyboard_height_scale">Keyboard height scale</string>
+    <!-- Summary of the keyboard height setting, which opens the drag-to-resize screen -->
+    <string name="resize_keyboard_summary">Drag the edges of the keyboard to change its height and width</string>
+    <!-- Title of the drag-to-resize screen -->
+    <string name="resize_keyboard_title">Resize keyboard</string>
+    <!-- Instructions on the drag-to-resize screen -->
+    <string name="resize_keyboard_instructions">Drag the top handle to change the height, the side handles to change the width, and the bottom handle to lift the keys. Applies to the current orientation; rotate your device to set the other one.</string>
+    <!-- Live values on the drag-to-resize screen: height, width and bottom gap, in percent -->
+    <string name="resize_keyboard_values">Height %1$d%% · Width %2$d%% · Bottom gap %3$d%%</string>
     <!-- Title of the setting for setting bottom padding height -->
     <string name="prefs_bottom_padding_scale">Bottom padding scale</string>
     <!-- Title of the setting for setting side padding -->
